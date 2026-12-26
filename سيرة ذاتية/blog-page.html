@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A semantic HTML blog article about modern web development">
+  <title>Semantic HTML Blog Article</title>
+</head>
+<body>
+
+  <!-- TODO 1 & 2: Page Header with Navigation -->
+  <header>
+    <h1>My Tech Blog</h1>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Articles</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- TODO 1, 3, 4 & 6: Main Content with Article -->
+  <main>
+    <article>
+      <!-- TODO 3: Article Header -->
+      <header>
+        <h2>Getting Started with Semantic HTML5</h2>
+        <p>
+          By <strong>Shadia Al-Taweel</strong> |
+          <time datetime="2026-03-26">March 26, 2026</time>
+        </p>
+      </header>
+
+      <!-- TODO 3: Article Body -->
+      <p>
+        Semantic HTML gives meaning to the structure of a web page rather than just controlling
+        how it looks. Using tags like <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>, and
+        <code>&lt;aside&gt;</code> helps search engines and assistive technologies understand your content.
+      </p>
+
+      <h3>Why Structure Matters</h3>
+      <p>
+        When you replace generic containers with meaningful landmarks, code becomes easier to
+        maintain, debug, and collaborate on across teams.
+      </p>
+      <p>
+        Combining native elements such as <code>&lt;figure&gt;</code>, <code>&lt;time&gt;</code>, and
+        <code>&lt;address&gt;</code> also improves accessibility without adding extra JavaScript.
+      </p>
+
+      <!-- TODO 4: Figure with Image -->
+      <figure>
+        <img
+          src="https://placehold.co/600x300/png?text=Semantic+HTML+Layout"
+          alt="Diagram illustrating semantic HTML5 page sections"
+          width="600">
+        <figcaption>Example layout of a semantic HTML5 blog structure.</figcaption>
+      </figure>
+
+      <!-- TODO 6: Embedded YouTube Video -->
+      <h3>Video Tutorial</h3>
+      <iframe
+        width="560"
+        height="315"
+        src="https://www.youtube.com/embed/kUMe1FH4CHE"
+        title="HTML Full Course - Build a Website Tutorial"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </article>
+  </main>
+
+  <!-- TODO 5: Sidebar -->
+  <aside aria-label="Sidebar">
+    <h3>Related Articles</h3>
+    <ul>
+      <li><a href="#">CSS Flexbox Guide</a></li>
+      <li><a href="#">JavaScript Basics</a></li>
+      <li><a href="#">Responsive Design</a></li>
+      <li><a href="#">Web Accessibility Checklist</a></li>
+    </ul>
+
+    <h3>About the Author</h3>
+    <p>
+      A computer and information systems student interested in front-end development,
+      clean markup, and practical web applications.
+    </p>
+  </aside>
+
+  <!-- TODO 7: Page Footer -->
+  <footer>
+    <address>
+      Contact: <a href="mailto:info@myblog.com">info@myblog.com</a>
+    </address>
+    <p>&copy; 2026 My Tech Blog. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
+

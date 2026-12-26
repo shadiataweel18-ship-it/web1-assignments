@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطعم لا كوزين</title>
+
+  <!-- Bootstrap 5 RTL CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+  />
+  <!-- Google Fonts (Cairo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --accent: #d4a373;
+      --dark-bg: #141414;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      padding-top: 72px;
+      scroll-behavior: smooth;
+      background-color: #faf8f5;
+      color: #222;
+    }
+
+    /* Navbar */
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--accent) !important;
+    }
+
+    /* Hero Carousel */
+    .hero-carousel .carousel-item {
+      height: 75vh;
+      min-height: 420px;
+      max-height: 680px;
+      position: relative;
+    }
+
+    .hero-carousel .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.55);
+    }
+
+    .hero-carousel .carousel-caption {
+      bottom: 22%;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      border-radius: 14px;
+      padding: 1.5rem 2rem;
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-weight: 800;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 60%;
+      height: 3px;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Menu Cards */
+    .menu-card {
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .menu-card .card-img-top {
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .price-tag {
+      font-weight: 800;
+      color: #9c6644;
+      font-size: 1.15rem;
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #141414;
+      font-weight: 700;
+      border: none;
+    }
+
+    .btn-accent:hover {
+      background-color: #c28e5c;
+      color: #141414;
+    }
+
+    /* About Section */
+    .about-img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--dark-bg);
+      color: #ddd;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. شريط تنقل متجاوب -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fs-4" href="#">مطعم لا كوزين</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar"
+        aria-expanded="false"
+        aria-label="تبديل قائمة التنقل"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link active" href="#hero">الرئيسية</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#menu">قائمة الطعام</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">من نحن</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#footer">تواصل معنا</a>
+          </li>
+        </ul>
+        <button
+          type="button"
+          class="btn btn-accent px-4"
+          data-bs-toggle="modal"
+          data-bs-target="#bookingModal"
+        >
+          احجز طاولة
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. عرض شرائح متحرك (Hero Carousel) -->
+  <header id="hero" class="carousel slide hero-carousel" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#hero" data-bs-slide-to="0" class="active" aria-current="true" aria-label="الشريحة 1"></button>
+      <button type="button" data-bs-target="#hero" data-bs-slide-to="1" aria-label="الشريحة 2"></button>
+      <button type="button" data-bs-target="#hero" data-bs-slide-to="2" aria-label="الشريحة 3"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img
+          src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=80"
+          alt="أطباق راقية في مطعم لا كوزين"
+        />
+        <div class="carousel-caption">
+          <h1 class="display-5 fw-bold">مطعم لا كوزين</h1>
+          <p class="lead mb-0">تجربة طهي تجمع بين الأصالة والابتكار في كل طبق.</p>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img
+          src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1400&q=80"
+          alt="مشويات ولحوم فاخرة"
+        />
+        <div class="carousel-caption">
+          <h2 class="display-6 fw-bold">نكهات مشوية بإتقان</h2>
+          <p class="lead mb-0">مكونات طازجة مختارة بعناية من المزارع المحلية.</p>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img
+          src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=80"
+          alt="مائدة متنوعة"
+        />
+        <div class="carousel-caption">
+          <h2 class="display-6 fw-bold">أجواء دافئة ومريحة</h2>
+          <p class="lead mb-0">احجز طاولتك الآن واستمتع بأمسية لا تُنسى.</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#hero" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">السابق</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#hero" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">التالي</span>
+    </button>
+  </header>
+
+  <!-- 3. قسم قائمة الطعام ببطاقات متجاوبة -->
+  <section id="menu" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">قائمة الطعام</h2>
+        <p class="text-muted mt-2">اكتشف أشهى ما يقدمه طاهينا</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- 1. شاورما -->
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="card menu-card h-100">
+            <img
+              src="https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=900&q=80"
+              class="card-img-top"
+              alt="شاورما"
+            />
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold">شاورما</h5>
+              <p class="card-text text-muted flex-grow-1">
+                شرائح لحم أو دجاج متبّلة ومشوية على السيخ، تُقدّم مع صوص الثوم والمخلل والخبز الطازج.
+              </p>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="price-tag">$13.99</span>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-dark order-btn"
+                  data-dish="شاورما"
+                  data-bs-toggle="modal"
+                  data-bs-target="#bookingModal"
+                >
+                  اطلب الآن
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. بيتزا بالخضار -->
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="card menu-card h-100">
+            <img
+              src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80"
+              class="card-img-top"
+              alt="بيتزا بالخضار"
+            />
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold">بيتزا بالخضار</h5>
+              <p class="card-text text-muted flex-grow-1">
+                عجينة مقرمشة بصلصة الطماطم وجبنة الموتزاريلا مع فلفل ألوان، زيتون، فطر، وذرة طازجة.
+              </p>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="price-tag">$16.99</span>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-dark order-btn"
+                  data-dish="بيتزا بالخضار"
+                  data-bs-toggle="modal"
+                  data-bs-target="#bookingModal"
+                >
+                  اطلب الآن
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. كالزوني -->
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="card menu-card h-100">
+            <img
+              src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80"
+              class="card-img-top"
+              alt="كالزوني"
+            />
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold">كالزوني</h5>
+              <p class="card-text text-muted flex-grow-1">
+                فطيرة إيطالية مطوية ومخبوزة ذهبياً بحشوة الأجبان والأعشاب مع صلصة مارينارا جانبية.
+              </p>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="price-tag">$18.99</span>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-dark order-btn"
+                  data-dish="كالزوني"
+                  data-bs-toggle="modal"
+                  data-bs-target="#bookingModal"
+                >
+                  اطلب الآن
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. صفيحة -->
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="card menu-card h-100">
+            <img
+              src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80"
+              class="card-img-top"
+              alt="صفيحة"
+            />
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold">صفيحة</h5>
+              <p class="card-text text-muted flex-grow-1">
+                أقراص عجين رقيقة محشوة بلحم مفروم متبّل وطماطم وبصل، تُخبز حتى تصبح ذهبية وشهية.
+              </p>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="price-tag">$14.99</span>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-dark order-btn"
+                  data-dish="صفيحة"
+                  data-bs-toggle="modal"
+                  data-bs-target="#bookingModal"
+                >
+                  اطلب الآن
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. سوري -->
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="card menu-card h-100">
+            <img
+              src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=900&q=80"
+              class="card-img-top"
+              alt="سوري"
+            />
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold">سوري</h5>
+              <p class="card-text text-muted flex-grow-1">
+                رول سوري محمّص بحشوة دجاج متبّل، بطاطا مقرمشة، ثومية كريمية، ومخلل خيار.
+              </p>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="price-tag">$11.99</span>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-dark order-btn"
+                  data-dish="سوري"
+                  data-bs-toggle="modal"
+                  data-bs-target="#bookingModal"
+                >
+                  اطلب الآن
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. سوري دبل جبن -->
+        <div class="col-lg-4 col-md-6 col-12">
+          <div class="card menu-card h-100">
+            <img
+              src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80"
+              class="card-img-top"
+              alt="سوري دبل جبن"
+            />
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold">سوري دبل جبن</h5>
+              <p class="card-text text-muted flex-grow-1">
+                إصدار غني من السوري بإضافة طبقة مضاعفة من الجبن الذائب مع صوص خاص على الصاج.
+              </p>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="price-tag">$13.49</span>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-dark order-btn"
+                  data-dish="سوري دبل جبن"
+                  data-bs-toggle="modal"
+                  data-bs-target="#bookingModal"
+                >
+                  اطلب الآن
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. قسم "من نحن" -->
+  <section id="about" class="py-5 bg-white border-top border-bottom">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+          <img
+            src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=1000&q=80"
+            alt="تحضير الأطباق في مطعم لا كوزين"
+            class="about-img"
+          />
+        </div>
+
+        <div class="col-md-6">
+          <h2 class="section-title mb-4">قصتنا</h2>
+          <p class="text-muted lh-lg">
+            تأسس مطعم لا كوزين عام 2015، ومنذ ذلك الحين يقدّم أطباقًا رائعة تمزج بين النكهات التقليدية وتقنيات الطهي الحديثة. ويُعدّ رئيس الطهاة لدينا، صاحب الخبرة التي تزيد على 20 عامًا، كل طبق وكأنه عمل فني.
+          </p>
+          <p class="text-muted lh-lg">
+            نختار فقط أكثر المكوّنات طزاجةً من المزارع المحلية، ونلتزم بممارسات طعام مستدامة. كل وجبة في مطعم لا كوزين تجربة لا تنسى.
+          </p>
+
+          <ul class="list-unstyled mt-3 mb-4">
+            <li class="mb-2">✔ مكونات محلية طازجة</li>
+            <li class="mb-2">✔ طاه حائز على جوائز</li>
+            <li class="mb-2">✔ أجواء دافئة ومريحة</li>
+            <li class="mb-2">✔ تتوفر قاعات خاصة لتناول الطعام</li>
+          </ul>
+
+          <button
+            type="button"
+            class="btn btn-accent px-4 py-2"
+            data-bs-toggle="modal"
+            data-bs-target="#bookingModal"
+          >
+            احجز طاولتك
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. تذييل (Footer) من 3 أعمدة متجاوبة -->
+  <footer id="footer" class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6 col-12">
+          <h5 class="fw-bold text-white mb-3">موقعنا</h5>
+          <p class="mb-1">مطعم لا كوزين</p>
+          <p class="text-secondary mb-0">شارع النخيل المركزي، وسط المدينة</p>
+        </div>
+
+        <div class="col-lg-4 col-md-6 col-12">
+          <h5 class="fw-bold text-white mb-3">ساعات العمل</h5>
+          <p class="text-secondary mb-1">السبت - الخميس: 12:00 ظهراً - 11:30 مساءً</p>
+          <p class="text-secondary mb-0">الجمعة: 2:00 ظهراً - 12:00 منتصف الليل</p>
+        </div>
+
+        <div class="col-lg-4 col-md-12 col-12">
+          <h5 class="fw-bold text-white mb-3">تابعنا</h5>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#footer">فيسبوك</a>
+            <span>|</span>
+            <a href="#footer">إنستغرام</a>
+            <span>|</span>
+            <a href="#footer">تويتر</a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="border-secondary my-4" />
+      <p class="text-center text-secondary small mb-0">
+        © 2026 مطعم لا كوزين — جميع الحقوق محفوظة
+      </p>
+    </div>
+  </footer>
+
+  <!-- 5. نافذة منبثقة (Modal) للحجز مع نموذج -->
+  <div
+    class="modal fade"
+    id="bookingModal"
+    tabindex="-1"
+    aria-labelledby="bookingModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title" id="bookingModalLabel">احجز طاولة</h5>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="modal"
+            aria-label="إغلاق"
+          ></button>
+        </div>
+
+        <form id="bookingForm">
+          <div class="modal-body">
+            <div id="bookingAlert" class="alert alert-success d-none" role="alert">
+              تم استلام طلب الحجز بنجاح! سنتواصل معك لتأكيد الموعد.
+            </div>
+
+            <div class="mb-3">
+              <label for="guestName" class="form-label">الاسم الكامل</label>
+              <input type="text" class="form-control" id="guestName" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="guestPhone" class="form-label">رقم الهاتف</label>
+              <input type="tel" class="form-control" id="guestPhone" required />
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="bookingDate" class="form-label">التاريخ</label>
+                <input type="date" class="form-control" id="bookingDate" required />
+              </div>
+              <div class="col-md-6">
+                <label for="guestsCount" class="form-label">عدد الضيوف</label>
+                <select class="form-select" id="guestsCount">
+                  <option value="2">شخصان (2)</option>
+                  <option value="4" selected>4 أشخاص</option>
+                  <option value="6">6 أشخاص</option>
+                  <option value="8+">8 أشخاص أو أكثر</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="selectedDish" class="form-label">طبق مفضل / ملاحظات (اختياري)</label>
+              <input
+                type="text"
+                class="form-control"
+                id="selectedDish"
+                placeholder="مثال: شاورما أو طاولة قرب النافذة"
+              />
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+            <button type="submit" class="btn btn-accent">تأكيد الحجز</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // تعبئة اسم الطبق تلقائياً عند الضغط على "اطلب الآن"
+    document.querySelectorAll('.order-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dishInput = document.getElementById('selectedDish');
+        dishInput.value = btn.dataset.dish || '';
+      });
+    });
+
+    // إرسال نموذج الحجز وعرض رسالة تأكيد
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingAlert = document.getElementById('bookingAlert');
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      bookingAlert.classList.remove('d-none');
+      bookingForm.reset();
+    });
+  </script>
+</body>
+</html>
+
+
+
+

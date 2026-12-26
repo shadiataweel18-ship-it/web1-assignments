@@ -1,0 +1,369 @@
+/* TODO 1: متغيرات CSS داخل :root */
+:root {
+  --bg-dark: #0f0f1a;
+  --bg-card: #1a1a2e;
+  --primary: #4caf50;
+  --text: #e0e0e0;
+  --muted: #a0a8b8;
+  --radius: 12px;
+  --space-sm: 12px;
+  --space-md: 24px;
+  --space-lg: 48px;
+  --transition: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+/* TODO 2: شريط تنقل مع تأثيرات الانتقال */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 36px;
+  background-color: rgba(15, 15, 26, 0.92);
+  border-bottom: 1px solid rgba(76, 175, 80, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-link {
+  position: relative;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  padding-bottom: 4px;
+  transition: var(--transition);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* TODO 3: حركة الظهور التدريجي للقسم الرئيسي */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero-content {
+  max-width: 680px;
+}
+
+.hero-greeting,
+.hero-title,
+.hero-role,
+.hero-desc,
+.hero-actions {
+  opacity: 0;
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+.hero-greeting {
+  color: var(--primary);
+  font-size: 1.1rem;
+  animation-delay: 0.1s;
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  margin: 8px 0;
+  animation-delay: 0.25s;
+}
+
+.hero-role {
+  font-size: 1.35rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+  animation-delay: 0.4s;
+}
+
+.hero-desc {
+  color: var(--text);
+  margin-bottom: 26px;
+  animation-delay: 0.55s;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  animation-delay: 0.7s;
+}
+
+.btn {
+  padding: 11px 22px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #0f0f1a;
+}
+
+.btn-outline {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* الأقسام العامة */
+.section {
+  padding: var(--space-lg) 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 36px;
+}
+
+/* TODO 4: بطاقات المهارات مع تكبير وظل أخضر */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: var(--transition);
+}
+
+.skill-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 28px rgba(76, 175, 80, 0.25);
+  border-color: var(--primary);
+}
+
+.skill-card h3 {
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.skill-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* TODO 5: بطاقات المشاريع مع طبقة علوية */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: var(--bg-card);
+  aspect-ratio: 3 / 2;
+}
+
+.project-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 15, 26, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+.project-overlay h3 {
+  color: #ffffff;
+}
+
+.project-overlay p {
+  color: var(--primary);
+  font-size: 0.9rem;
+}
+
+.btn-overlay {
+  margin-top: 6px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background-color: var(--primary);
+  color: #0f0f1a;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* تواصل معي والتذييل */
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.contact-links a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  background-color: var(--bg-card);
+  transition: var(--transition);
+}
+
+.contact-links a:hover {
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.footer {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.92rem;
+}
+
+/* TODO 6: حركات ظهور للأقسام باستخدام CSS فقط */
+.skills-section {
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.projects-section {
+  animation: fadeInUp 0.8s ease-out 0.35s both;
+}
+
+.contact-section {
+  animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+@supports (animation-timeline: view()) {
+  .skills-section,
+  .projects-section,
+  .contact-section {
+    animation: fadeInUp linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    padding: 14px 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+

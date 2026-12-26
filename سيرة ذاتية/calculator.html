@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آلة حاسبة بلغة JavaScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0e0e14;
+      color: #f3f4f6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      gap: 20px;
+    }
+
+    /* جسم الآلة الحاسبة */
+    .calculator {
+      width: 100%;
+      max-width: 340px;
+      background-color: #1c1d2a;
+      border: 1px solid #2e3042;
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .calc-title {
+      text-align: center;
+      color: #ffc107;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    /* الشاشة */
+    .display {
+      width: 100%;
+      background-color: #11121a;
+      border: 1px solid #2a2c3d;
+      border-radius: 12px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      text-align: left;
+      direction: ltr;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    /* شبكة الأزرار */
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      direction: ltr;
+    }
+
+    button {
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      border-radius: 10px;
+      height: 54px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    button:hover {
+      filter: brightness(1.12);
+    }
+
+    /* ألوان الأزرار مطابقة للتصميم */
+    .btn-num {
+      background-color: #2a2c3d;
+      color: #ffffff;
+    }
+
+    .btn-clear,
+    .btn-backspace {
+      background-color: #461f29;
+      color: #ff5c6c;
+    }
+
+    .btn-op {
+      background-color: #423523;
+      color: #ffc107;
+    }
+
+    .btn-zero {
+      grid-column: span 2;
+    }
+
+    .btn-equals {
+      grid-column: span 2;
+      background-color: #ffc107;
+      color: #11121a;
+      font-size: 1.4rem;
+    }
+
+    /* صندوق اختصارات لوحة المفاتيح */
+    .shortcuts-box {
+      width: 100%;
+      max-width: 720px;
+      background-color: #171822;
+      border: 1px solid #2b2d3e;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: #cbd5e1;
+    }
+
+    .shortcuts-box h3 {
+      color: #ffc107;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    kbd {
+      display: inline-block;
+      background-color: #262838;
+      border: 1px solid #3c3f57;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      margin: 0 2px;
+      direction: ltr;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="calculator" aria-label="آلة حاسبة تفاعلية">
+    <div class="calc-title">آلة حاسبة بلغة JAVASCRIPT</div>
+
+    <div class="display" id="display">0</div>
+
+    <div class="buttons">
+      <!-- الصف الأول -->
+      <button class="btn-clear" data-action="clear">C</button>
+      <button class="btn-backspace" data-action="backspace" aria-label="حذف آخر رقم">⌫</button>
+      <button class="btn-op" data-value="%">%</button>
+      <button class="btn-op" data-value="/">÷</button>
+
+      <!-- الصف الثاني -->
+      <button class="btn-num" data-value="7">7</button>
+      <button class="btn-num" data-value="8">8</button>
+      <button class="btn-num" data-value="9">9</button>
+      <button class="btn-op" data-value="*">×</button>
+
+      <!-- الصف الثالث -->
+      <button class="btn-num" data-value="4">4</button>
+      <button class="btn-num" data-value="5">5</button>
+      <button class="btn-num" data-value="6">6</button>
+      <button class="btn-op" data-value="-">−</button>
+
+      <!-- الصف الرابع -->
+      <button class="btn-num" data-value="1">1</button>
+      <button class="btn-num" data-value="2">2</button>
+      <button class="btn-num" data-value="3">3</button>
+      <button class="btn-op" data-value="+">+</button>
+
+      <!-- الصف الخامس -->
+      <button class="btn-num btn-zero" data-value="0">0</button>
+      <button class="btn-num" data-value=".">.</button>
+
+      <!-- الصف السادس -->
+      <button class="btn-equals" data-action="equals">=</button>
+    </div>
+  </main>
+
+  <section class="shortcuts-box">
+    <h3>اختصارات لوحة المفاتيح</h3>
+    <p>
+      استخدم <kbd>0-9</kbd> لإدخال الأرقام، و <kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd>
+      للعمليات الحسابية، و <kbd>Enter</kbd> أو <kbd>=</kbd> لحساب النتيجة، و
+      <kbd>Escape</kbd> للمسح، و <kbd>Backspace</kbd> لحذف آخر رقم.
+    </p>
+  </section>
+
+  <script>
+    const display = document.getElementById('display');
+    let expression = '';
+
+    function updateDisplay(value) {
+      display.textContent = value === '' ? '0' : value;
+    }
+
+    function appendValue(val) {
+      if (expression === 'خطأ') expression = '';
+
+      const operators = ['+', '-', '*', '/', '%'];
+      const lastChar = expression.slice(-1);
+
+      // منع إدخال عمليتين متتاليتين
+      if (operators.includes(val)) {
+        if (expression === '' && val !== '-') return;
+        if (operators.includes(lastChar)) {
+          expression = expression.slice(0, -1) + val;
+          updateDisplay(expression);
+          return;
+        }
+      }
+
+      // منع تكرار النقطة العشرية في نفس الرقم
+      if (val === '.') {
+        const parts = expression.split(/[\+\-\*\/%]/);
+        const currentNumber = parts[parts.length - 1];
+        if (currentNumber.includes('.')) return;
+        if (currentNumber === '') expression += '0';
+      }
+
+      expression += val;
+      updateDisplay(expression);
+    }
+
+    function clearAll() {
+      expression = '';
+      updateDisplay('0');
+    }
+
+    function deleteLast() {
+      if (expression === 'خطأ') {
+        clearAll();
+        return;
+      }
+      expression = expression.slice(0, -1);
+      updateDisplay(expression);
+    }
+
+    function calculate() {
+      if (expression === '' || expression === 'خطأ') return;
+
+      try {
+        // السماح فقط بالأرقام والعمليات الحسابية
+        if (!/^[0-9+\-*/%.() ]+$/.test(expression)) {
+          throw new Error('Invalid input');
+        }
+
+        // استبدال % بقسمة على 100
+        const sanitized = expression.replace(/%/g, '/100');
+        const result = Function('"use strict"; return (' + sanitized + ')')();
+
+        if (!Number.isFinite(result)) {
+          expression = 'خطأ';
+          updateDisplay(expression);
+          return;
+        }
+
+        // تقريب الكسور الطويلة
+        const formatted = Number.isInteger(result)
+          ? String(result)
+          : String(parseFloat(result.toFixed(8)));
+
+        expression = formatted;
+        updateDisplay(expression);
+      } catch {
+        expression = 'خطأ';
+        updateDisplay(expression);
+      }
+    }
+
+    // التفاعل مع الأزرار بالنقر
+    document.querySelectorAll('.buttons button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const value = btn.dataset.value;
+        const action = btn.dataset.action;
+
+        if (value !== undefined) {
+          appendValue(value);
+        } else if (action === 'clear') {
+          clearAll();
+        } else if (action === 'backspace') {
+          deleteLast();
+        } else if (action === 'equals') {
+          calculate();
+        }
+      });
+    });
+
+    // اختصارات لوحة المفاتيح
+    document.addEventListener('keydown', (e) => {
+      const key = e.key;
+
+      if (/^[0-9]$/.test(key) || ['+', '-', '*', '/', '.', '%'].includes(key)) {
+        e.preventDefault();
+        appendValue(key);
+      } else if (key === 'Enter' || key === '=') {
+        e.preventDefault();
+        calculate();
+      } else if (key === 'Escape') {
+        e.preventDefault();
+        clearAll();
+      } else if (key === 'Backspace') {
+        e.preventDefault();
+        deleteLast();
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+

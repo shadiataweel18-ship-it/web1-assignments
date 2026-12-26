@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قائمة مهامي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 36px 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 620px;
+      background-color: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #ffffff;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .app-header h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .app-header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .app-body {
+      padding: 24px;
+    }
+
+    /* نموذج الإضافة */
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .input-group input {
+      flex: 1;
+      padding: 13px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-group input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-add {
+      padding: 0 24px;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-add:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-add:active {
+      transform: scale(0.97);
+    }
+
+    /* أزرار الفلترة */
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      background-color: var(--bg);
+      padding: 6px;
+      border-radius: 12px;
+    }
+
+    .filter-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background-color: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    /* قائمة المهام */
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 120px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: background-color 0.2s ease;
+    }
+
+    .task-item:hover {
+      background-color: #f1f5f9;
+    }
+
+    .task-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      cursor: pointer;
+      word-break: break-word;
+    }
+
+    .task-checkbox {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .task-item.completed .task-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .btn-delete {
+      background-color: #fee2e2;
+      color: var(--danger);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-delete:hover {
+      background-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 1rem;
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    /* شريط الحالة السفلي */
+    .app-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .btn-clear-completed {
+      background-color: transparent;
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-clear-completed:hover {
+      background-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .course-footer {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-container">
+    <header class="app-header">
+      <h1>قائمة مهامي</h1>
+      <p>كن منظما ومنتجا</p>
+    </header>
+
+    <div class="app-body">
+      <form class="input-group" id="taskForm">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="ما المهمة التي تريد إنجازها ؟"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn-add">إضافة</button>
+      </form>
+
+      <div class="filters" role="tablist" aria-label="تصفية المهام">
+        <button type="button" class="filter-btn active" data-filter="all">الكل</button>
+        <button type="button" class="filter-btn" data-filter="active">النشطة</button>
+        <button type="button" class="filter-btn" data-filter="completed">المكتملة</button>
+      </div>
+
+      <ul class="task-list" id="taskList"></ul>
+
+      <div class="app-footer">
+        <span id="remainingCount">0 المهام المتبقية .</span>
+        <button type="button" class="btn-clear-completed" id="clearCompletedBtn">
+          حذف المكتملة
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="course-footer">
+    جامعة الأقصى - كلية الإدارة - تصميم وإدارة مواقع الإنترنت 1
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'al_aqsa_todo_tasks_v1';
+
+    const taskForm = document.getElementById('taskForm');
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+    const remainingCount = document.getElementById('remainingCount');
+    const clearCompletedBtn = document.getElementById('clearCompletedBtn');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    let tasks = loadTasks();
+    let currentFilter = 'all';
+
+    function loadTasks() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveTasks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+
+    function renderTasks() {
+      const filtered = tasks.filter((task) => {
+        if (currentFilter === 'active') return !task.completed;
+        if (currentFilter === 'completed') return task.completed;
+        return true;
+      });
+
+      taskList.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent =
+          tasks.length === 0
+            ? 'لا توجد مهام بعد. أضف مهمة من الأعلى'
+            : 'لا توجد مهام ضمن هذا التصنيف.';
+        taskList.appendChild(empty);
+      } else {
+        filtered.forEach((task) => {
+          const li = document.createElement('li');
+          li.className = `task-item ${task.completed ? 'completed' : ''}`;
+          li.dataset.id = task.id;
+
+          const label = document.createElement('label');
+          label.className = 'task-label';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.className = 'task-checkbox';
+          checkbox.checked = task.completed;
+
+          const span = document.createElement('span');
+          span.className = 'task-text';
+          span.textContent = task.text;
+
+          label.append(checkbox, span);
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.className = 'btn-delete';
+          deleteBtn.textContent = 'حذف';
+
+          li.append(label, deleteBtn);
+          taskList.appendChild(li);
+        });
+      }
+
+      const activeCount = tasks.filter((t) => !t.completed).length;
+      remainingCount.textContent = `${activeCount} المهام المتبقية .`;
+      saveTasks();
+    }
+
+    // إضافة مهمة جديدة
+    taskForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = taskInput.value.trim();
+      if (!text) return;
+
+      tasks.unshift({
+        id: Date.now().toString(),
+        text,
+        completed: false
+      });
+
+      taskInput.value = '';
+      taskInput.focus();
+      renderTasks();
+    });
+
+    // تفويض الأحداث (Event Delegation) لتبديل الحالة أو حذف مهمة
+    taskList.addEventListener('change', (e) => {
+      if (!e.target.classList.contains('task-checkbox')) return;
+      const id = e.target.closest('.task-item').dataset.id;
+      tasks = tasks.map((t) =>
+        t.id === id ? { ...t, completed: e.target.checked } : t
+      );
+      renderTasks();
+    });
+
+    taskList.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('btn-delete')) return;
+      const id = e.target.closest('.task-item').dataset.id;
+      tasks = tasks.filter((t) => t.id !== id);
+      renderTasks();
+    });
+
+    // الفلترة
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTasks();
+      });
+    });
+
+    // حذف المهام المكتملة
+    clearCompletedBtn.addEventListener('click', () => {
+      tasks = tasks.filter((t) => !t.completed);
+      renderTasks();
+    });
+
+    renderTasks();
+  </script>
+</body>
+</html>
+```[cite: 9]
+
+
+
+
